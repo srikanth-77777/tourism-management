@@ -1,24 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useNavigate, useParams } from 'react-router-dom';
+import LoginPage from './LoginPage';
+import PersonalDashboard from './PersonalDashboard';
+import BusinessDashboard from './BusinessDashboard';
+import NotFound from './NotFound';
+
+function PersonalDashboardWrapper() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!id) {
+      navigate('/error');
+    }
+  }, [id, navigate]);
+
+  return id ? <PersonalDashboard /> : null;
+}
+
+function BusinessDashboardWrapper() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!id) {
+      navigate('/error');
+    }
+  }, [id, navigate]);
+
+  return id ? <BusinessDashboard /> : null;
+}
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+        <Route path="/personal-dashboard/:id" element={<PersonalDashboardWrapper />} />
+        <Route path="/business-dashboard/:id" element={<BusinessDashboardWrapper />} />
+        <Route path="/error" element={<NotFound />} />
+        {/* Catch-all route for missing or invalid paths */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Router>
   );
 }
 
